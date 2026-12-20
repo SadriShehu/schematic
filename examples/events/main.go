@@ -4,7 +4,7 @@ import (
 	"flag"
 	"log"
 
-	"github.com/sadrishehu/schematic/schematic"
+	"github.com/sadrishehu/schematic"
 )
 
 type YourEventTags struct {

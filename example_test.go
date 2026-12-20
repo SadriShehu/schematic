@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/sadrishehu/schematic/schematic"
+	"github.com/sadrishehu/schematic"
 )
 
 type Item struct {

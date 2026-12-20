@@ -1,7 +1,7 @@
 # Schematic
 
 [![CI](https://github.com/SadriShehu/schematic/actions/workflows/ci.yml/badge.svg)](https://github.com/SadriShehu/schematic/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/sadrishehu/schematic/schematic.svg)](https://pkg.go.dev/github.com/sadrishehu/schematic/schematic)
+[![Go Reference](https://pkg.go.dev/badge/github.com/sadrishehu/schematic.svg)](https://pkg.go.dev/github.com/sadrishehu/schematic)
 
 Schematic generates JSON Schemas from Go structs, so a service can publish the definition of the events that it produces.
 
@@ -102,7 +102,7 @@ import (
 	"flag"
 	"log"
 
-	"github.com/sadrishehu/schematic/schematic"
+	"github.com/sadrishehu/schematic"
 )
 
 var events = map[string]schematic.Schema{
@@ -127,7 +127,7 @@ func main() {
 go run . -path ./schemas
 ```
 
-This writes `./schemas/order_created.json`. See [main.go](main.go) for a complete program.
+This writes `./schemas/order_created.json`. See [examples/events](examples/events/main.go) for a complete program.
 
 ## How Go types map to JSON Schema
 
