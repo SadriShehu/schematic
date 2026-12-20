@@ -54,5 +54,5 @@ func main() {
 		log.Fatalf("there was an error during file writing. Error: %s", err)
 	}
 
-	log.Printf("Schemas generated succssfully, located at: %s", *path)
+	log.Printf("Schemas generated successfully, located at: %s", *path)
 }

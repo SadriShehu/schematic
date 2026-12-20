@@ -92,8 +92,12 @@ func TestEdgeCases(t *testing.T) {
 	require.Equal(t, "string", properties["byte_slice"].Type)
 	require.Equal(t, "byte", properties["byte_slice"].Format)
 
+	// Test raw JSON field - should accept any type
+	require.Contains(t, properties, "json_raw")
+	require.Equal(t, "", properties["json_raw"].Type)
+
 	// Test skipped field should not be present
-	require.NotContains(t, properties, "skipped_field")
+	require.NotContains(t, properties, "SkippedField")
 
 	// Test uint field
 	require.Contains(t, properties, "uint_field")
@@ -109,33 +113,23 @@ func TestRecursiveStructs(t *testing.T) {
 	// Children should be an array
 	require.Equal(t, "array", properties["children"].Type)
 	require.NotNil(t, properties["children"].Items)
+	require.Equal(t, "#", properties["children"].Items.Ref)
 }
 
-func TestSnakeCaseConversion(t *testing.T) {
+func TestUntaggedFieldsKeepGoName(t *testing.T) {
 	type TestStruct struct {
 		CamelCaseField  string `json:"explicit_json_tag"`
-		PascalCaseField string // Should become pascal_case_field
-		SimpleField     string // Should become simple_field
-		XMLHttpRequest  string // Should become x_m_l_http_request
-		IOHandler       string // Should become i_o_handler
+		PascalCaseField string
+		OnlyOptions     string `json:",omitempty"`
+		unexported      string
 	}
 
-	properties := GenerateProperties(TestStruct{})
+	properties := GenerateProperties(TestStruct{unexported: "x"})
 
-	// Field with explicit JSON tag should use the tag
+	require.Len(t, properties, 3)
 	require.Contains(t, properties, "explicit_json_tag")
-
-	// Fields without JSON tags should be converted to snake_case
-	require.Contains(t, properties, "pascal_case_field")
-	require.Contains(t, properties, "simple_field")
-	require.Contains(t, properties, "x_m_l_http_request")
-	require.Contains(t, properties, "i_o_handler")
-
-	// Make sure the original PascalCase names are NOT present
-	require.NotContains(t, properties, "PascalCaseField")
-	require.NotContains(t, properties, "SimpleField")
-	require.NotContains(t, properties, "XMLHttpRequest")
-	require.NotContains(t, properties, "IOHandler")
+	require.Contains(t, properties, "PascalCaseField")
+	require.Contains(t, properties, "OnlyOptions")
 }
 
 func TestGenerateRequired(t *testing.T) {
